@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 770" width="1160" height="770">
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+    </style>
+    <marker id="syncArrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <polygon points="1,1 11,6 1,11" fill="#1e293b"/>
+    </marker>
+    <marker id="retArrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#64748b" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="770" fill="#f8fafc" rx="12"/>
+  <text x="580" y="36" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a">Diagrama de Secuencia — Caso de Uso: Préstamo por Modalidad (2 Familias Compatibles)</text>
+
+  <!-- 1. Main -->
+  <rect x="30" y="60" width="150" height="46" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="105" y="80" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e1b4b">:Main</text>
+  <text x="105" y="96" text-anchor="middle" font-size="10.5" fill="#5b21b6">(Configurador)</text>
+  <line x1="105" y1="106" x2="105" y2="735" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,5"/>
+
+  <!-- 2. GestorPrestamoBiblioteca -->
+  <rect x="235" y="60" width="225" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="347" y="80" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#172554">gestor:GestorPrestamoBiblioteca</text>
+  <text x="347" y="96" text-anchor="middle" font-size="10.5" fill="#1e40af">(Cliente)</text>
+  <line x1="347" y1="106" x2="347" y2="735" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,5"/>
+
+  <!-- 3. FabricaModalidadBiblioteca -->
+  <rect x="520" y="60" width="220" height="46" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <text x="630" y="80" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#042f2e">fabrica:FabricaModalidad</text>
+  <text x="630" y="96" text-anchor="middle" font-size="10.5" fill="#115e59">(AbstractFactory)</text>
+  <line x1="630" y1="106" x2="630" y2="735" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,5"/>
+
+  <!-- 4. RecursoBibliografico -->
+  <rect x="785" y="60" width="165" height="46" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="867" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#451a03">recurso:Recurso</text>
+  <text x="867" y="96" text-anchor="middle" font-size="10" fill="#92400e">(Product A)</text>
+  <line x1="867" y1="106" x2="867" y2="735" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,5"/>
+
+  <!-- 5. ComprobantePrestamo -->
+  <rect x="980" y="60" width="155" height="46" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1057" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#3b0764">comp:Comprobante</text>
+  <text x="1057" y="96" text-anchor="middle" font-size="10" fill="#6b21a8">(Product B)</text>
+  <line x1="1057" y1="106" x2="1057" y2="735" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,5"/>
+
+  <rect x="99" y="125" width="12" height="590" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.2"/>
+
+  <!-- BLOQUE 1: FAMILIA FÍSICA -->
+  <rect x="18" y="120" width="1125" height="290" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <rect x="18" y="120" width="375" height="22" rx="4" fill="#0f766e"/>
+  <text x="28" y="135" font-size="11" font-weight="bold" fill="#ffffff">Variante 1: Familia Física (FabricaBibliotecaFisica)</text>
+
+  <line x1="111" y1="162" x2="337" y2="162" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#syncArrow)"/>
+  <text x="224" y="154" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d4ed8">1: procesarPrestamo("978-0307474728", ...)</text>
+  <rect x="341" y="162" width="12" height="230" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.2"/>
+
+  <line x1="353" y1="198" x2="620" y2="198" stroke="#0f766e" stroke-width="1.6" marker-end="url(#syncArrow)"/>
+  <text x="486" y="190" text-anchor="middle" font-size="11" fill="#0f172a">2: crearRecurso(isbn, titulo, "Pasillo B")</text>
+  <rect x="624" y="198" width="12" height="32" fill="#99f6e4" stroke="#0f766e" stroke-width="1.2"/>
+
+  <line x1="636" y1="218" x2="857" y2="218" stroke="#b45309" stroke-width="1.6" marker-end="url(#syncArrow)"/>
+  <text x="746" y="210" text-anchor="middle" font-size="11" fill="#92400e">3: «create» LibroFisico</text>
+  <rect x="861" y="218" width="12" height="145" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/>
+
+  <line x1="353" y1="262" x2="620" y2="262" stroke="#0f766e" stroke-width="1.6" marker-end="url(#syncArrow)"/>
+  <text x="486" y="254" text-anchor="middle" font-size="11" fill="#0f172a">4: crearComprobante("María", 7)</text>
+  <rect x="624" y="262" width="12" height="32" fill="#99f6e4" stroke="#0f766e" stroke-width="1.2"/>
+
+  <line x1="636" y1="282" x2="1047" y2="282" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#syncArrow)"/>
+  <text x="841" y="274" text-anchor="middle" font-size="11" fill="#5b21b6">5: «create» ComprobanteImpresoTicket</text>
+  <rect x="1051" y="282" width="12" height="90" fill="#e9d5ff" stroke="#7c3aed" stroke-width="1.2"/>
+
+  <line x1="353" y1="322" x2="857" y2="322" stroke="#1e293b" stroke-width="1.5" marker-end="url(#syncArrow)"/>
+  <text x="605" y="314" text-anchor="middle" font-size="11" fill="#0f172a">6: prepararAcceso()</text>
+
+  <line x1="353" y1="362" x2="1047" y2="362" stroke="#0f766e" stroke-width="1.8" marker-end="url(#syncArrow)"/>
+  <text x="700" y="354" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f766e">7: emitirPara(recurso)  [verifica modalidad "FISICA" == "FISICA"]</text>
+
+  <!-- BLOQUE 2: FAMILIA DIGITAL -->
+  <rect x="18" y="430" width="1125" height="290" rx="8" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <rect x="18" y="430" width="385" height="22" rx="4" fill="#7c3aed"/>
+  <text x="28" y="445" font-size="11" font-weight="bold" fill="#ffffff">Variante 2: Familia Digital (FabricaBibliotecaDigital)</text>
+
+  <line x1="111" y1="472" x2="337" y2="472" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#syncArrow)"/>
+  <text x="224" y="464" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d4ed8">8: procesarPrestamo("978-0134494166", ...)</text>
+  <rect x="341" y="472" width="12" height="230" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.2"/>
+
+  <line x1="353" y1="508" x2="620" y2="508" stroke="#0f766e" stroke-width="1.6" marker-end="url(#syncArrow)"/>
+  <text x="486" y="500" text-anchor="middle" font-size="11" fill="#0f172a">9: crearRecurso(isbn, titulo, "EPUB + PDF")</text>
+  <rect x="624" y="508" width="12" height="32" fill="#99f6e4" stroke="#0f766e" stroke-width="1.2"/>
+
+  <line x1="636" y1="528" x2="857" y2="528" stroke="#b45309" stroke-width="1.6" marker-end="url(#syncArrow)"/>
+  <text x="746" y="520" text-anchor="middle" font-size="11" fill="#92400e">10: «create» LibroDigital</text>
+  <rect x="861" y="528" width="12" height="145" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/>
+
+  <line x1="353" y1="572" x2="620" y2="572" stroke="#0f766e" stroke-width="1.6" marker-end="url(#syncArrow)"/>
+  <text x="486" y="564" text-anchor="middle" font-size="11" fill="#0f172a">11: crearComprobante("Carlos", 14)</text>
+  <rect x="624" y="572" width="12" height="32" fill="#99f6e4" stroke="#0f766e" stroke-width="1.2"/>
+
+  <line x1="636" y1="592" x2="1047" y2="592" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#syncArrow)"/>
+  <text x="841" y="584" text-anchor="middle" font-size="11" fill="#5b21b6">12: «create» ComprobanteElectronicoCorreo</text>
+  <rect x="1051" y="592" width="12" height="90" fill="#e9d5ff" stroke="#7c3aed" stroke-width="1.2"/>
+
+  <line x1="353" y1="632" x2="857" y2="632" stroke="#1e293b" stroke-width="1.5" marker-end="url(#syncArrow)"/>
+  <text x="605" y="624" text-anchor="middle" font-size="11" fill="#0f172a">13: prepararAcceso()</text>
+
+  <line x1="353" y1="672" x2="1047" y2="672" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#syncArrow)"/>
+  <text x="700" y="664" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#5b21b6">14: emitirPara(recurso)  [verifica modalidad "DIGITAL" == "DIGITAL"]</text>
+</svg>

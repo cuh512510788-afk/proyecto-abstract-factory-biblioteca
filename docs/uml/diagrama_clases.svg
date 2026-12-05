@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" width="1200" height="790">
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+    </style>
+    <marker id="depArrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="implArrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <polygon points="1,1 13,7 1,13" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    </marker>
+    <marker id="assocArrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="790" fill="#f8fafc" rx="12"/>
+  <text x="600" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Diagrama de Clases — Roles de Abstract Factory (Modalidades de Biblioteca)</text>
+
+  <!-- CLIENTE: GestorPrestamoBiblioteca -->
+  <g transform="translate(30, 70)">
+    <rect width="340" height="145" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect width="340" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="170" y="18" text-anchor="middle" font-size="11" font-style="italic" fill="#1e40af">«Cliente»</text>
+    <text x="170" y="37" text-anchor="middle" font-size="15" font-weight="bold" fill="#172554">GestorPrestamoBiblioteca</text>
+    <line x1="0" y1="46" x2="340" y2="46" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="12" y="68" font-size="11.5" fill="#1e293b">- fabrica: FabricaModalidadBiblioteca</text>
+    <line x1="0" y1="80" x2="340" y2="80" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="12" y="102" font-size="11.5" font-weight="bold" fill="#1d4ed8">+ procesarPrestamo(isbn, titulo, ...): void</text>
+    <text x="12" y="124" font-size="10.5" fill="#64748b">// Depende solo de interfaces</text>
+  </g>
+
+  <!-- FÁBRICA ABSTRACTA: FabricaModalidadBiblioteca -->
+  <g transform="translate(520, 65)">
+    <rect width="540" height="145" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+    <rect width="540" height="46" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.2"/>
+    <text x="270" y="18" text-anchor="middle" font-size="11" font-style="italic" fill="#115e59">«interface»  «AbstractFactory»</text>
+    <text x="270" y="37" text-anchor="middle" font-size="15" font-weight="bold" fill="#042f2e">FabricaModalidadBiblioteca</text>
+    <line x1="0" y1="46" x2="540" y2="46" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="14" y="68" font-size="11.5" fill="#1e293b">+ obtenerNombreModalidad(): String</text>
+    <text x="14" y="92" font-size="11.5" font-weight="bold" fill="#0f766e">+ crearRecurso(isbn, titulo, param): RecursoBibliografico</text>
+    <text x="14" y="116" font-size="11.5" font-weight="bold" fill="#0f766e">+ crearComprobante(lector, dias): ComprobantePrestamo</text>
+  </g>
+
+  <!-- FÁBRICA CONCRETA 1: FabricaBibliotecaFisica -->
+  <g transform="translate(460, 275)">
+    <rect width="315" height="125" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect width="315" height="42" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="157" y="16" text-anchor="middle" font-size="10.5" font-style="italic" fill="#0f766e">«ConcreteFactory 1 — Familia Física»</text>
+    <text x="157" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#134e4a">FabricaBibliotecaFisica</text>
+    <line x1="0" y1="42" x2="315" y2="42" stroke="#0f766e" stroke-width="1.2"/>
+    <text x="12" y="66" font-size="11" fill="#1e293b">+ crearRecurso(...): RecursoBibliografico</text>
+    <text x="12" y="88" font-size="11" fill="#1e293b">+ crearComprobante(...): ComprobantePrestamo</text>
+  </g>
+
+  <!-- FÁBRICA CONCRETA 2: FabricaBibliotecaDigital -->
+  <g transform="translate(825, 275)">
+    <rect width="325" height="125" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect width="325" height="42" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="162" y="16" text-anchor="middle" font-size="10.5" font-style="italic" fill="#0f766e">«ConcreteFactory 2 — Familia Digital»</text>
+    <text x="162" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#134e4a">FabricaBibliotecaDigital</text>
+    <line x1="0" y1="42" x2="325" y2="42" stroke="#0f766e" stroke-width="1.2"/>
+    <text x="12" y="66" font-size="11" fill="#1e293b">+ crearRecurso(...): RecursoBibliografico</text>
+    <text x="12" y="88" font-size="11" fill="#1e293b">+ crearComprobante(...): ComprobantePrestamo</text>
+  </g>
+
+  <!-- PRODUCTO ABSTRACTO A: RecursoBibliografico -->
+  <g transform="translate(30, 275)">
+    <rect width="340" height="135" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <rect width="340" height="44" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="170" y="17" text-anchor="middle" font-size="10.5" font-style="italic" fill="#92400e">«interface»  «AbstractProduct A»</text>
+    <text x="170" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#451a03">RecursoBibliografico</text>
+    <line x1="0" y1="44" x2="340" y2="44" stroke="#b45309" stroke-width="1.2"/>
+    <text x="12" y="66" font-size="11" fill="#1e293b">+ obtenerIsbn(): String  |  + obtenerTitulo(): String</text>
+    <text x="12" y="88" font-size="11" fill="#1e293b">+ obtenerModalidad(): String</text>
+    <text x="12" y="110" font-size="11" font-weight="bold" fill="#92400e">+ prepararAcceso(): String</text>
+  </g>
+
+  <!-- PRODUCTOS CONCRETOS A: LibroFisico y LibroDigital -->
+  <g transform="translate(30, 465)">
+    <rect width="160" height="90" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+    <rect width="160" height="32" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+    <text x="80" y="21" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#451a03">LibroFisico</text>
+    <text x="10" y="54" font-size="10.5" fill="#334155">- ubicacionEstanteria</text>
+    <text x="10" y="74" font-size="10.5" fill="#0f766e">+ prepararAcceso()</text>
+  </g>
+
+  <g transform="translate(210, 465)">
+    <rect width="160" height="90" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+    <rect width="160" height="32" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+    <text x="80" y="21" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#451a03">LibroDigital</text>
+    <text x="10" y="54" font-size="10.5" fill="#334155">- tokenDrm / formato</text>
+    <text x="10" y="74" font-size="10.5" fill="#0f766e">+ prepararAcceso()</text>
+  </g>
+
+  <!-- PRODUCTO ABSTRACTO B: ComprobantePrestamo -->
+  <g transform="translate(460, 465)">
+    <rect width="340" height="125" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect width="340" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="170" y="17" text-anchor="middle" font-size="10.5" font-style="italic" fill="#5b21b6">«interface»  «AbstractProduct B»</text>
+    <text x="170" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e1b4b">ComprobantePrestamo</text>
+    <line x1="0" y1="44" x2="340" y2="44" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="12" y="66" font-size="11" fill="#1e293b">+ obtenerFolio(): String  |  + obtenerModalidad(): String</text>
+    <text x="12" y="90" font-size="11" font-weight="bold" fill="#5b21b6">+ emitirPara(recurso: RecursoBibliografico): void</text>
+  </g>
+
+  <!-- PRODUCTOS CONCRETOS B: ComprobanteImpresoTicket y ComprobanteElectronicoCorreo -->
+  <g transform="translate(430, 645)">
+    <rect width="225" height="95" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <rect width="225" height="32" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="112" y="21" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e1b4b">ComprobanteImpresoTicket</text>
+    <text x="10" y="54" font-size="10.5" fill="#334155">- modalidad = "FISICA"</text>
+    <text x="10" y="74" font-size="10.5" fill="#5b21b6">+ emitirPara(recurso): void</text>
+  </g>
+
+  <g transform="translate(680, 645)">
+    <rect width="245" height="95" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <rect width="245" height="32" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="122" y="21" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e1b4b">ComprobanteElectronicoCorreo</text>
+    <text x="10" y="54" font-size="10.5" fill="#334155">- modalidad = "DIGITAL"</text>
+    <text x="10" y="74" font-size="10.5" fill="#5b21b6">+ emitirPara(recurso): void</text>
+  </g>
+
+  <!-- RELACIONES -->
+  <!-- Cliente -> FabricaModalidadBiblioteca -->
+  <line x1="370" y1="135" x2="516" y2="135" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#assocArrow)"/>
+  <text x="443" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">usa (1)</text>
+
+  <!-- Cliente -> Productos Abstractos -->
+  <line x1="150" y1="215" x2="150" y2="271" stroke="#334155" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#depArrow)"/>
+  <path d="M 370 185 L 415 185 L 415 520 L 456 520" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#depArrow)"/>
+
+  <!-- Fábricas Concretas implements FabricaModalidadBiblioteca -->
+  <path d="M 615 275 L 615 240 L 740 240 L 740 214" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#implArrow)"/>
+  <path d="M 985 275 L 985 240 L 840 240 L 840 214" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#implArrow)"/>
+
+  <!-- Realización Productos A -->
+  <path d="M 110 465 L 110 438 L 175 438 L 175 414" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#implArrow)"/>
+  <path d="M 290 465 L 290 438 L 225 438 L 225 414" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#implArrow)"/>
+
+  <!-- Realización Productos B -->
+  <path d="M 542 645 L 542 618 L 605 618 L 605 594" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#implArrow)"/>
+  <path d="M 802 645 L 802 618 L 655 618 L 655 594" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#implArrow)"/>
+</svg>
